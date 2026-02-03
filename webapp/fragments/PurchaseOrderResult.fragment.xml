@@ -1,0 +1,69 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:d="sap.ui.commons" xmlns:u="sap.ui.unified"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Table id="idPurchaseOrderTable" inset="false" growing="true" sticky="ColumnHeaders,HeaderToolbar" updateFinished="onDataReceived"
+		visible="true">
+		<headerToolbar>
+			<OverflowToolbar>
+				<content>
+					<Title id="idPurchaseOrderTitle" text="PurchaseOrder" level="H2" class="purchaseOrderTitleClass"/>
+					<ToolbarSpacer />
+				</content>
+			</OverflowToolbar>
+		</headerToolbar>
+		<columns>
+			<Column minScreenWidth="Tablet" demandPopin="true">
+				<Label text="{i18n>purchaseOrderType}" design="Bold" wrapping="true"/>
+			</Column>
+			<Column minScreenWidth="Tablet" demandPopin="true" >
+				<Label text="{i18n>purchaseOrder}" design="Bold" wrapping="true"/>
+			</Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+				<Label text="{i18n>purchaseOrderDate}" design="Bold" wrapping="true"/>
+			</Column>
+			<Column minScreenWidth="Tablet" demandPopin="true">
+				<Label text="{i18n>netValue}" design="Bold" wrapping="true"/>
+			</Column>
+			<Column minScreenWidth="Tablet" demandPopin="true">
+				<Label text="{i18n>supplierName}" design="Bold" wrapping="true"/>
+			</Column>
+			<Column minScreenWidth="Tablet" demandPopin="true">
+				<Label text="{i18n>plantName}" design="Bold" wrapping="true"/>
+			</Column>
+			<Column minScreenWidth="Tablet" demandPopin="true">
+				<Label text="{i18n>validityEndDate}" design="Bold" wrapping="true"/>
+			</Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+				<Label text="{i18n>status}" design="Bold" wrapping="true"/>
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem id="idColumnListItemView" type="Navigation" vAlign="Middle" press="onPurchaseOrderListPress">
+				<cells>
+                    <!-- POType -->
+                    <Text text="{Bsart}"/>
+					<!-- <ObjectIdentifier id="idPOObjectIdentifier" title="{PurchaseOrderTypeName}" text="{PurchaseOrder}"/> -->
+                    <!-- PurchaseOrder -->
+					<Text text="{Ebeln}"/>
+                    <!-- PurchaseOrder Date -->
+					<!-- <Text text="{Aedat}"/> -->
+					<Text text="{ path: 'Aedat', formatter: '.formatDate' }"/> 
+					
+
+
+                    <!-- Net Value -->
+					<Text text="{Rlwrt}"/>
+                    <!-- Supplier Name -->
+					<Text text="{Name}"/>
+                    <!-- Plant Name -->
+					<Text text="{Pname}"/>
+                    <!-- Validity End Date -->
+                    <!-- <Text text="{ path: 'Kdate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd.MM.yyyy' } }"/> -->
+					<Text text="{ path: 'Aedat', formatter: '.formatDate' }"/> 
+                    <!-- Status -->
+                    <Text text="{Status}"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

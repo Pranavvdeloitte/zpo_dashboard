@@ -1,0 +1,150 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "com.rockman.zmmmanagepurchaseorder",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.1",
+      "toolsId": "28189a9f-ad91-41c8-9af4-324678036364"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZMM_SUPPLIER_PORTAL_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.30",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.rockman.zmmmanagepurchaseorder.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.rockman.zmmmanagepurchaseorder.view",
+        "async": true,
+        "viewPath": "com.rockman.zmmmanagepurchaseorder.view"
+      },
+      "routes": [
+        {
+          "name": "RoutePurchaseOrderList",
+          "pattern": ":?query:",
+          "target": [
+            "TargetPurchaseOrderList"
+          ]
+        },
+        {
+          "pattern": "Detail/:PONumber:",
+          "name": "Detail",
+          "target": [
+            "Detail"
+          ]
+        },
+        {
+          "pattern": "ShipNotice",
+          "name": "ShipNotice",
+          "target": [
+            "ShipNotice"
+          ]
+        },
+        {
+          "pattern": "ServiceInvoice",
+          "name": "ServiceInvoice",
+          "target": [
+            "ServiceInvoice"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetPurchaseOrderList": {
+          "id": "PurchaseOrderList",
+          "name": "PurchaseOrderList"
+        },
+        "Detail": {
+          "viewType": "XML",
+          "viewId": "Detail",
+          "viewName": "Detail"
+        },
+        "ShipNotice": {
+          "viewType": "XML",
+          "viewId": "ShipNotice",
+          "viewName": "ShipNotice"
+        },
+        "ServiceInvoice": {
+          "viewType": "XML",
+          "viewId": "ServiceInvoice",
+          "viewName": "ServiceInvoice"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.rockman.zmmmanagepurchaseorder.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

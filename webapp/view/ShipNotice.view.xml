@@ -1,0 +1,103 @@
+<mvc:View controllerName="com.rockman.zmmmanagepurchaseorder.controller.ShipNotice" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns:layout="sap.ui.layout"
+	displayBlock="true" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:upload="sap.m.upload"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<App>
+		<pages>
+			<Page title="{i18n>title}" showHeader="false">
+				<content>
+					<uxap:ObjectPageLayout upperCaseAnchorBar="false">
+						<uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+                                <uxap:expandedHeading>
+                                    <VBox>
+                                        <Title text="{i18n>createShipNotice}" wrapping="true"/>
+                                        <!-- <Text text="{viewModel>/PurchaseOrderTypeName}"/> -->
+                                    </VBox>
+                                </uxap:expandedHeading>
+                                <uxap:snappedHeading>
+                                    <FlexBox fitContainer="true" alignItems="Center">
+                                        <Avatar src="sap-icon://shipping-status" displayShape="Square" displaySize="M"
+                                            customDisplaySize="3rem" customFontSize="1.125rem" imageFitType="Cover" backgroundColor="Accent6" 
+                                            class="sapUiTinyMarginEnd"/>
+                                        <VBox class="sapUiSmallMarginBegin">
+                                            <Title text="Create Ship Notice" wrapping="true"/>
+                                            <!-- <Text text="{viewModel>/PurchaseOrderTypeName}"/> -->
+                                        </VBox>
+                                    </FlexBox>
+                                </uxap:snappedHeading>
+                                <!-- <uxap:actions>
+                                    <Button text="Create Inbound Delivery" type="Emphasized" press="onCreateInboundBtnPress"/>
+                                </uxap:actions> -->
+                            </uxap:ObjectPageDynamicHeaderTitle>
+						</uxap:headerTitle>
+                        <uxap:headerContent>
+                            <FlexBox fitContainer="true" wrap="Wrap">
+                                <Avatar src="sap-icon://shipping-status" displayShape="Square" displaySize="M"
+                                    customDisplaySize="3rem" customFontSize="1.125rem" imageFitType="Cover" backgroundColor="Accent6"/>
+                                <!-- <layout:VerticalLayout class="sapUiLargeMarginBeginEnd">
+                                    <Title text="Status" class="sapUiSmallMarginBottom sapUiTinyMarginTop customFontTitle"/>
+                                    <Text text="{viewModel>/to_PurchasingDocumentStatus/PurchasingDocumentStatus_Text}" class="customFontText"/>
+                                </layout:VerticalLayout>
+                                <layout:VerticalLayout class="sapUiLargeMarginEnd">
+                                    <Title text="Purchase Order Date" class="sapUiSmallMarginBottom sapUiTinyMarginTop customFontTitle"/>
+                                    <Text text="{ path: 'viewModel>/PurchaseOrderDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'MMM dd, yyyy' } }" class="customFontText"/>
+                                </layout:VerticalLayout>
+                                <layout:VerticalLayout class="sapUiLargeMarginEnd">
+                                    <Title text="Net Value" class="sapUiSmallMarginBottom sapUiTinyMarginTop customFontTitle"/>
+                                    <Text text="{viewModel>/PurchaseOrderNetAmount} {viewModel>/DocumentCurrency}" class="customFontText"/>
+                                </layout:VerticalLayout> -->
+                            </FlexBox>
+                        </uxap:headerContent>
+						<uxap:sections>
+							<uxap:ObjectPageSection titleUppercase="false" title="General Information">
+								<uxap:subSections>
+									<uxap:ObjectPageSubSection titleUppercase="false">
+										<uxap:blocks>
+											<VBox >
+                                                <core:Fragment fragmentName="com.rockman.zmmmanagepurchaseorder.fragments.sections.GeneralInformation" type="XML"/>
+                                            </VBox>
+										</uxap:blocks>
+									</uxap:ObjectPageSubSection>
+								</uxap:subSections>
+							</uxap:ObjectPageSection>
+							
+							<uxap:ObjectPageSection titleUppercase="false" title="Items">
+								<uxap:subSections>
+									<uxap:ObjectPageSubSection titleUppercase="false">
+										<uxap:blocks>
+											<VBox>
+												<core:Fragment fragmentName="com.rockman.zmmmanagepurchaseorder.fragments.sections.Items" type="XML"/>
+											</VBox>
+										</uxap:blocks>
+									</uxap:ObjectPageSubSection>
+								</uxap:subSections>
+							</uxap:ObjectPageSection>
+                            <uxap:ObjectPageSection titleUppercase="false" title="Attachments">
+								<uxap:subSections>
+									<uxap:ObjectPageSubSection>
+										<uxap:blocks>
+											<VBox>
+												<core:Fragment fragmentName="com.rockman.zmmmanagepurchaseorder.fragments.sections.Attachment" type="XML"/>
+											</VBox>
+										</uxap:blocks>
+									</uxap:ObjectPageSubSection>
+								</uxap:subSections>
+							</uxap:ObjectPageSection>
+						</uxap:sections>
+					</uxap:ObjectPageLayout>
+				</content>
+                 <!-- Floating Footer -->
+    <footer>
+        <Bar>
+            <contentRight>
+                <Button
+                    text="{i18n>submit}"
+                    type="Emphasized"
+                    press="onCreateShipNoticeSubmit"/>
+            </contentRight>
+        </Bar>
+    </footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

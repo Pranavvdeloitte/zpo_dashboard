@@ -1,0 +1,8 @@
+{
+	"cols": [
+		{
+			"label": "Purchase Order",
+			"template": "PurchaseOrder"
+        }
+	]
+}

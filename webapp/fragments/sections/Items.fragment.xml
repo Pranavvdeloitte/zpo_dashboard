@@ -1,0 +1,60 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core">
+	<VBox class="sapUiSmallMargin">
+		<Table id="idItemTable" inset="false" items="{ path: 'viewModel>/to_PurchaseOrderItemTP/results', sorter: { path: 'PurchaseOrderItem' } }"
+			mode="MultiSelect">
+			<headerToolbar>
+				<OverflowToolbar>
+					<content>
+						<Title text="Purchase Order Items" level="H2"/>
+                        <ToolbarSpacer />
+                        <Button text="Delete" icon="sap-icon://delete"/>
+					</content>
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>po}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>poLineItem}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>openQty}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>perUnitPrice}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>shipQty}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>ShipQtyPrice}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>batch}"/>
+				</Column>
+                <Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>manfDt}"/>
+				</Column>
+                <Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>expireDt}"/>
+				</Column>
+			</columns>
+			<items>
+				<ColumnListItem vAlign="Middle">
+					<cells>
+                        <ObjectIdentifier title="{viewModel>PurchaseOrderItem}" text="{viewModel>PurchaseOrderItemText}"/>
+                        <ObjectIdentifier title="{viewModel>PurchaseOrderItem}" text="{viewModel>PurchaseOrderItemText}"/>
+						<Text text="{viewModel>ProductTypeName}"/>
+						<Text text="{viewModel>NetPriceAmount} {viewModel>DocumentCurrency}"/>
+						<Input />
+						<Text text="{viewModel>NetAmount} {viewModel>DocumentCurrency}"/>
+						<DatePicker />
+                        <CheckBox />
+                        <DatePicker />
+					</cells>
+				</ColumnListItem>
+			</items>
+		</Table>
+	</VBox>
+</core:FragmentDefinition>

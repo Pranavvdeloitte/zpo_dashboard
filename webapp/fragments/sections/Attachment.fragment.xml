@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:upload="sap.m.upload">
+	<VBox class="sapUiSmallMargin">
+		<upload:UploadSet id="UploadSet" instantUpload="false" showIcons="true" uploadEnabled="true" terminationEnabled="true"
+			fileTypes="txt,doc,png" maxFileNameLength="30" maxFileSize="200" mediaTypes="text/plain,application/msword,image/png"
+			uploadUrl="/sap/opu/odata/sap/ZPH_DEMO_CAPEX_REQ_SRV/ETS_ATTACH" items="{path: 'viewModel>/AttachmentItems', templateShareable: false}"
+			selectionChanged="onSelectionChange" uploadCompleted="onUploadCompleted" visible="{viewModel>/visible}">
+			<upload:toolbar>
+				<OverflowToolbar>
+					<ToolbarSpacer/>
+				</OverflowToolbar>
+			</upload:toolbar>
+			<upload:items>
+				<upload:UploadSetItem fileName="{viewModel>FILENAME}" mediaType="{viewModel>MIME_TYPE}" url="{viewModel>URL}"
+					thumbnailUrl="{viewModel>thumbnailUrl}" markers="{path: 'markers', templateShareable: false}"
+					statuses="{path: 'viewModel>statuses', templateShareable: false}" uploadState="{viewModel>uploadState}">
+					<upload:markers>
+						<ObjectMarker type="{viewModel>type}" visibility="{viewModel>visibility}"/>
+					</upload:markers>
+					<upload:statuses>
+						<ObjectStatus title="{viewModel>title}" text="{viewModel>text}" state="{viewModel>state}" icon="{viewModel>icon}"
+							active="{viewModel>active}"/>
+					</upload:statuses>
+				</upload:UploadSetItem>
+			</upload:items>
+		</upload:UploadSet>
+	</VBox>
+</core:FragmentDefinition>
