@@ -40,7 +40,7 @@
                                         text="{i18n>confirmation}"
                                         type="Emphasized"
                                         icon="sap-icon://save"
-                                        visible="{= ${viewModel>/Conf_status} !== '' }"
+                                        visible="{= ${viewModel>/Conf_status} === '' }"
                                         press=".onConfirmationBtnPress"
                                     />
 
@@ -111,9 +111,9 @@
                                 />
 
                                 <Label text="Status" />
-                                <ObjectStatus
+                                <Text
                                     text="{viewModel>/Status}"
-                                    state="{viewModel>/Status}"
+                                   
                                 />
 
                                 <Label text="Confirmation Status" />

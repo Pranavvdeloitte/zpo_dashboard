@@ -46,9 +46,11 @@
             <f:content>
                 <core:Title text="General Information:" />
                 <Label text="{i18n>purchaseOrder}" />
-                <Text text="" />
+                <Text text="{viewModel>/Ebeln}" />
+                <Label text="{i18n>purchaseOrderType}" />
+                <Text text="{viewModel>/Bsart}" />
                 <Label text="{i18n>supplierName}" />
-                <Text text="" />
+                <Text text="{viewModel>/Sname}" />
                 <Label text="{i18n>invoiceNo}" />
                 <Input />
                 <Label text="{i18n>invoiceDt}" />

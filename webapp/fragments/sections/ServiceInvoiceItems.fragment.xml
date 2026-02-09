@@ -1,0 +1,116 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <VBox class="sapUiSmallMargin">
+        <Table
+            id="idItemTable"
+            inset="false"
+            items="{ path: 'viewModel>/ETY_POITEMSSet/results', sorter: { path: 'PurchaseOrderItem' } }"
+            mode="MultiSelect"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                        <Title
+                            text="Purchase Order Items"
+                            level="H2"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Delete"
+                            icon="sap-icon://delete"
+                        />
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column
+                    minScreenWidth="Desktop"
+                    demandPopin="true"
+                    importance="High"
+                >
+                    <Text text="{i18n>poLineItem}" />
+                </Column>
+                <Column
+                    minScreenWidth="Desktop"
+                    demandPopin="true"
+                    importance="High"
+                >
+                    <Text text="{i18n>qty}" />
+                </Column>
+                <Column
+                    minScreenWidth="Desktop"
+                    demandPopin="true"
+                    importance="High"
+                >
+                    <Text text="{i18n>netPrice}" />
+                </Column>
+                <!-- <Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>pendingAmt}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>srvAmt}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>tax}"/>
+				</Column> -->
+                <Column>
+                    <Text text="{i18n>pendingAmt}" />
+                    <footer>
+                        <VBox>
+                            <Text text="Total" />
+                            <Text text="Net Total" />
+                        </VBox>
+                    </footer>
+                </Column>
+
+                <Column>
+                    <Text text="{i18n>srvAmt}" />
+                    <footer>
+                        <VBox>
+                            <Text text="{viewModel>/totals/serviceTotal}" />
+                            <Text text="{viewModel>/totals/netTotal}" />
+                        </VBox>
+                    </footer>
+                </Column>
+
+                <Column>
+                    <Text text="{i18n>tax}" />
+                    <footer>
+                        <VBox>
+                            <Text text="{viewModel>/totals/taxTotal}" />
+                            <Text text="" />
+                        </VBox>
+                    </footer>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem vAlign="Middle">
+                    <cells>
+                        <Text text="{viewModel>Ebelp}" />
+                        <Text text="{viewModel>Menge}" />
+                        <Text text="{viewModel>Netpr}" />
+                        <Text text="{viewModel>Pamount} " />
+
+                        <Input
+                            value="{viewModel>ServiceAmt}"
+                            type="Number"
+                            liveChange=".onAmountLiveChange"
+                        />
+
+                        <Input
+                            value="{viewModel>TaxAmt}"
+                            type="Number"
+                            liveChange=".onAmountLiveChange"
+                        />
+                        <!-- <CheckBox />
+                        <DatePicker /> -->
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</core:FragmentDefinition>

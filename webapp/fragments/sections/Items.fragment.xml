@@ -1,6 +1,6 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core">
 	<VBox class="sapUiSmallMargin">
-		<Table id="idItemTable" inset="false" items="{ path: 'viewModel>/to_PurchaseOrderItemTP/results', sorter: { path: 'PurchaseOrderItem' } }"
+		<Table id="idItemTable" inset="false" items="{ path: 'viewModel>/ETY_POITEMSSet/results', sorter: { path: 'PurchaseOrderItem' } }"
 			mode="MultiSelect">
 			<headerToolbar>
 				<OverflowToolbar>
@@ -12,11 +12,17 @@
 				</OverflowToolbar>
 			</headerToolbar>
 			<columns>
-				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+				<!-- <Column minScreenWidth="Desktop" demandPopin="true" importance="High">
 					<Text text="{i18n>po}"/>
-				</Column>
+				</Column> -->
 				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
 					<Text text="{i18n>poLineItem}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>material}"/>
+				</Column>
+				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
+					<Text text="{i18n>desc}"/>
 				</Column>
 				<Column minScreenWidth="Desktop" demandPopin="true" importance="High">
 					<Text text="{i18n>openQty}"/>
@@ -43,15 +49,18 @@
 			<items>
 				<ColumnListItem vAlign="Middle">
 					<cells>
-                        <ObjectIdentifier title="{viewModel>PurchaseOrderItem}" text="{viewModel>PurchaseOrderItemText}"/>
-                        <ObjectIdentifier title="{viewModel>PurchaseOrderItem}" text="{viewModel>PurchaseOrderItemText}"/>
-						<Text text="{viewModel>ProductTypeName}"/>
-						<Text text="{viewModel>NetPriceAmount} {viewModel>DocumentCurrency}"/>
+                        <!-- <ObjectIdentifier title="{viewModel>PurchaseOrderItem}" text="{viewModel>PurchaseOrderItemText}"/> -->
+                        <Text text="{viewModel>Ebelp}" />
+						<Text text="{viewModel>Matnr}"/>
+						<Text text="{viewModel>Txz01}"/>
+						<Text text="{viewModel>}"/>
+						<Text text="{viewModel>}"/>
 						<Input />
-						<Text text="{viewModel>NetAmount} {viewModel>DocumentCurrency}"/>
-						<DatePicker />
-                        <CheckBox />
-                        <DatePicker />
+						<Text/>
+						<Input />
+						<Input />
+						<Input />
+						<Input />
 					</cells>
 				</ColumnListItem>
 			</items>

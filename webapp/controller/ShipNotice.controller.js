@@ -9,6 +9,17 @@ sap.ui.define([
     "use strict";
 
     return Controller.extend("com.rockman.zmmmanagepurchaseorder.controller.ShipNotice", {
-      
+      onInit() {
+			this.getRouter().getRoute("ShipNotice").attachPatternMatched(this._onRoutePatternMatched, this);
+		},
+		getRouter: function () {
+			return sap.ui.core.UIComponent.getRouterFor(this);
+		},
+        _onRoutePatternMatched: function (oEvent) {
+			var oArgs = oEvent.getParameter("arguments");
+			// if (oArgs.PONumber) {
+			// 	this.getPODetails1(oArgs.PONumber);
+			// }
+		},
     });
 });
