@@ -21,9 +21,9 @@
                 <Label text="{i18n>supplierName}" />
                 <Text text="{viewModel>/Sname}" />
                 <Label text="{i18n>invoiceNo}" />
-                <Input />
+                <Input value="{viewModel>/Invoiceno}"/>
                 <Label text="{i18n>invoiceDt}" />
-                <DatePicker />
+                <DatePicker value="{viewModel>/Invoicedt}" />
             </f:content>
         </f:SimpleForm>
     </VBox>

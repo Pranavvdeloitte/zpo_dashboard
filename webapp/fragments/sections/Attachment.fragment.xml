@@ -1,5 +1,5 @@
-<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:upload="sap.m.upload">
-	<VBox class="sapUiSmallMargin">
+<core:FragmentDefinition xmlns="sap.m" xmlns:u="sap.ui.unified" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:upload="sap.m.upload">
+	<!-- <VBox class="sapUiSmallMargin">
 		<upload:UploadSet id="UploadSet" instantUpload="false" showIcons="true" uploadEnabled="true" terminationEnabled="true"
 			fileTypes="txt,doc,png" maxFileNameLength="30" maxFileSize="200" mediaTypes="text/plain,application/msword,image/png"
 			uploadUrl="/sap/opu/odata/sap/ZPH_DEMO_CAPEX_REQ_SRV/ETS_ATTACH" items="{path: 'viewModel>/AttachmentItems', templateShareable: false}"
@@ -23,5 +23,11 @@
 				</upload:UploadSetItem>
 			</upload:items>
 		</upload:UploadSet>
-	</VBox>
+	</VBox> -->
+	<l:VerticalLayout>
+		<u:FileUploader
+			id="idFileUploader"
+			name="myFileUpload"
+			change="onFileChange"/>
+	</l:VerticalLayout>
 </core:FragmentDefinition>

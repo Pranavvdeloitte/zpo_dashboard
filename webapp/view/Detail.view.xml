@@ -31,6 +31,66 @@
                                         text="PO Header Detail"
                                         level="H2"
                                     />
+                                    <FlexBox
+                                        id="idFlexBox"
+                                        alignItems="Center"
+                                    >
+                                        <Avatar
+                                            id="idAvatar"
+                                            src="sap-icon://account"
+                                            displayShape="Square"
+                                            displaySize="M"
+                                            customDisplaySize="3rem"
+                                            customFontSize="1.125rem"
+                                            imageFitType="Cover"
+                                            backgroundColor="Accent6"
+                                            class="sapUiTinyMarginEnd"
+                                        />
+                                        <VBox>
+                                            <ObjectStatus
+                                                title="PO Type"
+                                                text="{viewModel>/Bsart}"
+                                            />
+                                            <Title width="30px" />
+                                            <ObjectStatus
+                                                title="PO Number"
+                                                text="{viewModel>/Ebeln}"
+                                            />
+                                        </VBox>
+                                        <HBox width="30px" />
+                                        <VBox>
+                                            <ObjectStatus
+                                                title="Net value"
+                                                text="{viewModel>/Rlwrt}"
+                                            />
+                                            <Title width="30px" />
+                                            <ObjectStatus
+                                                title="Currency"
+                                                text="{viewModel>/Waers}"
+                                            />
+                                        </VBox>
+                                        <HBox width="30px" />
+                                        <VBox>
+                                            <ObjectStatus
+                                                title="PODate"
+                                                text="{ path: 'viewModel>/Aedat', formatter: '.formatDate' }"
+                                            />
+                                            <Title width="30px" />
+                                            <ObjectStatus
+                                                title="Status"
+                                                text="{viewModel>/Status}"
+                                            />
+                                        </VBox>
+                                        <HBox width="30px" />
+                                        <VBox>
+                                            <ObjectStatus
+                                                title="Confirmation Status"
+                                                text="{viewModel>/Conf_status}"
+                                            />
+                                            <Title width="30px" />
+                                            <VBox height="20px" />
+                                        </VBox>
+                                    </FlexBox>
                                 </uxap:heading>
 
                                 <!-- ✅ 3 Header Buttons here -->
@@ -47,178 +107,36 @@
                                     <Button
                                         id="btnCreateShipNotice"
                                         text="{i18n>createShipNotice}"
-                                        type="Default"
+                                        type="Emphasized"
                                         icon="sap-icon://paper-plane"
                                         press=".onShipNoticePress"
+                                        visible="{= ${viewModel>/Bsart} === 'ZSER' ? false: true}"
                                     />
 
                                     <Button
                                         id="btnServiceNotice"
                                         text="{i18n>serviceNotice}"
-                                        type="Transparent"
+                                        type="Emphasized"
                                         icon="sap-icon://download"
                                         press=".onServiceInvoicePress"
+                                        visible="{= ${viewModel>/Bsart} === 'ZSER' ? true: false}"
                                     />
                                 </uxap:actions>
-
-                                <uxap:expandedHeading>
-                                    <VBox>
-                                        <Title
-                                            text="PO Header Detail"
-                                            level="H2"
-                                        />
-                                        <Text
-                                            text="Maintain PO header, delivery, items and terms."
-                                        />
-                                    </VBox>
-                                </uxap:expandedHeading>
                             </uxap:ObjectPageDynamicHeaderTitle>
                         </uxap:headerTitle>
 
                         <!-- Header Content (Optional quick summary fields) -->
-                        <uxap:headerContent>
-                            <f:SimpleForm
-                                editable="false"
-                                layout="ResponsiveGridLayout"
-                                labelSpanXL="3"
-                                labelSpanL="3"
-                                labelSpanM="4"
-                                labelSpanS="12"
-                                emptySpanXL="4"
-                                emptySpanL="4"
-                                emptySpanM="0"
-                                emptySpanS="0"
-                                columnsXL="2"
-                                columnsL="2"
-                                columnsM="1"
-                                class="sapUiSmallMarginBottom"
-                            >
-                                <Label text="PO Type" />
-                                <Text text="{viewModel>/Bsart}" />
-
-                                <Label text="PO Number" />
-                                <Text text="{viewModel>/Ebeln}" />
-
-                                <Label text="Net value" />
-                                <Text text="{viewModel>/Rlwrt}" />
-
-                                <Label text="Currency" />
-                                <Text text="{viewModel>/Waers}" />
-
-                                <Label text="PODate" />
-                                <Text
-                                    text="{ path: 'viewModel>/Aedat', formatter: '.formatDate' }"
-                                />
-
-                                <Label text="Status" />
-                                <Text
-                                    text="{viewModel>/Status}"
-                                   
-                                />
-
-                                <Label text="Confirmation Status" />
-                                <Text text="{viewModel>/Conf_status}" />
-                            </f:SimpleForm>
-                        </uxap:headerContent>
+                        <uxap:headerContent />
 
                         <!-- Sections -->
                         <uxap:sections>
                             <!-- 1) General Information -->
                             <uxap:ObjectPageSection
                                 id="secGeneralInfo"
-                                title="General Information"
+                                title="Purchase Order Details"
                             >
                                 <uxap:subSections>
-                                    <!-- Basic Details -->
-                                    <!-- <uxap:ObjectPageSubSection id="ssBasicDetails" title="Basic Details">
-                <uxap:blocks>
-                  <f:SimpleForm
-                    id="sfBasicDetails"
-                    editable="true"
-                    layout="ResponsiveGridLayout"
-                    labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
-                    emptySpanXL="4" emptySpanL="4" emptySpanM="0" emptySpanS="0"
-                    columnsXL="2" columnsL="2" columnsM="1">
-
-                    <Label text="{i18n>supplier}"/>
-                    <Text text="{viewModel>/CompanyCode}" width="100%"/>
-
-                    <Label text="{i18n>createdOn}"/>
-                    <Text text="{viewModel>/PurchOrg}" width="100%"/>
-
-                    <Label text="{i18n>validTill}"/>
-                    <Text text="{viewModel>/PurchGroup}" width="100%"/>
-
-                    <Label text="{i18n>amendDate}"/>
-                    <DatePicker text="{viewModel>/DocumentDate}" width="100%"/>
-
-                    
-
-                  </f:SimpleForm>
-                </uxap:blocks>
-              </uxap:ObjectPageSubSection> -->
-
-                                    <!-- Bill To -->
-                                    <!-- <uxap:ObjectPageSubSection id="ssBillTo" title="Bill To">
-                <uxap:blocks>
-                  <f:SimpleForm
-                    id="sfBillTo"
-                    editable="true"
-                    layout="ResponsiveGridLayout"
-                    labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
-                    emptySpanXL="4" emptySpanL="4" emptySpanM="0" emptySpanS="0"
-                    columnsXL="2" columnsL="2" columnsM="1">
-
-                    <Label text="{i18n>plantName}"/>
-                    <Text text="{viewModel>/BillTo/Name}" width="100%"/>
-
-                    <Label text="{i18n>plantAdd}"/>
-                    <TextArea text="{viewModel>/BillTo/Address}" rows="3" width="100%"/>
-
-                    <Label text="{i18n>gst}"/>
-                    <Text text="{viewModel>/BillTo/GSTIN}" width="100%"/>
-
-                    <Label text="{i18n>pan}"/>
-                    <Text text="{viewModel>/BillTo/Contact}" width="100%"/>
-
-					<Label text="{i18n>cin}"/>
-                    <Text text="{viewModel>/BillTo/Contact}" width="100%"/>
-
-                  </f:SimpleForm>
-                </uxap:blocks>
-              </uxap:ObjectPageSubSection> -->
-
-                                    <!-- Ship To -->
-                                    <!-- <uxap:ObjectPageSubSection id="ssShipTo" title="Ship To">
-                <uxap:blocks>
-                  <f:SimpleForm
-                    id="sfShipTo"
-                    editable="true"
-                    layout="ResponsiveGridLayout"
-                    labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
-                    emptySpanXL="4" emptySpanL="4" emptySpanM="0" emptySpanS="0"
-                    columnsXL="2" columnsL="2" columnsM="1">
-
-                                        <Label text="{i18n>plantName}"/>
-                    <Text text="{viewModel>/BillTo/Name}" width="100%"/>
-
-                    <Label text="{i18n>plantAdd}"/>
-                    <TextArea text="{viewModel>/BillTo/Address}" rows="3" width="100%"/>
-
-                    <Label text="{i18n>gst}"/>
-                    <Text text="{viewModel>/BillTo/GSTIN}" width="100%"/>
-
-                    <Label text="{i18n>pan}"/>
-                    <Text text="{viewModel>/BillTo/Contact}" width="100%"/>
-
-					<Label text="{i18n>cin}"/>
-                    <Text text="{viewModel>/BillTo/Contact}" width="100%"/>
-
-                  </f:SimpleForm>
-                </uxap:blocks>
-              </uxap:ObjectPageSubSection> -->
-
-                                    <uxap:ObjectPageSubSection title="Details">
+                                    <uxap:ObjectPageSubSection>
                                         <uxap:blocks>
                                             <layout:Grid
                                                 defaultSpan="XL4 L4 M12 S12"
@@ -229,7 +147,7 @@
                                                 <VBox>
                                                     <Title
                                                         text="Basic Details"
-                                                        level="H5"
+                                                        level="H3"
                                                     />
                                                     <f:SimpleForm
                                                         editable="true"
@@ -381,49 +299,6 @@
                                         title="Delivery &amp; Payment"
                                     >
                                         <uxap:blocks>
-                                            <!-- <f:SimpleForm
-                    id="sfDeliveryPayment"
-                    editable="true"
-                    layout="ResponsiveGridLayout"
-                    labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
-                    emptySpanXL="4" emptySpanL="4" emptySpanM="0" emptySpanS="0"
-                    columnsXL="2" columnsL="2" columnsM="1">
-
-                    <Label text="{i18n>payment}"/>
-                    <Text text="{viewModel>/Zterm}" width="100%"/>
-
-                    <Label text="{i18n>incoTerm}"/>
-                    <Text text="{viewModel>/Inco1}" width="100%"/>
-
-                    <Label text="{i18n>incoLoc}"/>
-                    <Text text="{viewModel>/Inco2}" width="100%"/>
-
-                   
-
-                  </f:SimpleForm>
-                </uxap:blocks>
-              </uxap:ObjectPageSubSection> -->
-
-                                            <!-- P&F Charges -->
-                                            <!-- <uxap:ObjectPageSubSection id="ssPFCharges" title="P&amp;F Charges">
-                <uxap:blocks> -->
-                                            <!-- <f:SimpleForm
-                    id="sfPFCharges"
-                    editable="true"
-                    layout="ResponsiveGridLayout"
-                    labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
-                    emptySpanXL="4" emptySpanL="4" emptySpanM="0" emptySpanS="0"
-                    columnsXL="2" columnsL="2" columnsM="1">
-
-                    <Label text="{i18n>frieghtCharges}"/>
-                    <Text text="{viewModel>/Freight_ch}" width="100%"/>
-
-                    <Label text="{i18n>otherCharges}"/>
-                    <Text text="{viewModel>/Other_ch}" width="100%"/>
-
-                    
-
-                  </f:SimpleForm> -->
                                             <layout:Grid
                                                 defaultSpan="L6 M6 S12"
                                                 width="100%"
@@ -518,83 +393,6 @@
                                                 growingScrollToLoad="true"
                                                 inset="false"
                                             />
-                                            <!-- <Table
-                                                id="tblItems"
-                                                growing="true"
-                                                growingScrollToLoad="true"
-                                                items="{viewModel>/ETY_POITEMSSet/results}"
-                                                inset="false"
-                                            >
-                                                <headerToolbar>
-                                                    <Toolbar>
-                                                        <Title
-                                                            text="PO Items"
-                                                            level="H3"
-                                                        />
-                                                        <ToolbarSpacer />
-                                                        <Button
-                                                            text="Add Item"
-                                                            icon="sap-icon://add"
-                                                            press=".onAddItem"
-                                                        />
-                                                    </Toolbar>
-                                                </headerToolbar>
-
-                                                <columns>
-                                                    <Column>
-                                                        <Text text="Item" />
-                                                    </Column>
-                                                    <Column>
-                                                        <Text text="Material" />
-                                                    </Column>
-                                                    <Column>
-                                                        <Text
-                                                            text="Description"
-                                                        />
-                                                    </Column>
-                                                    <Column hAlign="End">
-                                                        <Text text="Qty" />
-                                                    </Column>
-                                                    <Column>
-                                                        <Text text="UoM" />
-                                                    </Column>
-                                                    <Column hAlign="End">
-                                                        <Text text="Price" />
-                                                    </Column>
-                                                </columns>
-
-                                                <items>
-                                                    <ColumnListItem>
-                                                        <cells>
-                                                            <Text
-                                                                text="{viewModel>Ebelp}"
-                                                            />
-                                                            <Input
-                                                                text="{viewModel>Matnr}"
-                                                                width="100%"
-                                                            />
-                                                            <Input
-                                                                text="{viewModel>Service_desc}"
-                                                                width="100%"
-                                                            />
-                                                            <Input
-                                                                text="{viewModel>Menge}"
-                                                                type="Number"
-                                                                width="100%"
-                                                            />
-                                                            <Input
-                                                                text="{viewModel>Unit}"
-                                                                width="100%"
-                                                            />
-                                                            <Input
-                                                                text="{viewModel>Netpr}"
-                                                                type="Number"
-                                                                width="100%"
-                                                            />
-                                                        </cells>
-                                                    </ColumnListItem>
-                                                </items>
-                                            </Table> -->
                                         </uxap:blocks>
                                     </uxap:ObjectPageSubSection>
                                 </uxap:subSections>
@@ -603,70 +401,105 @@
                             <!-- 4) Terms & Condition -->
                             <uxap:ObjectPageSection
                                 id="secTerms"
-                                title="Terms &amp; Condition"
+                                title="Terms &amp; Conditions"
                             >
                                 <uxap:subSections>
-                                    <uxap:ObjectPageSubSection
-                                        id="ssTerms"
-                                        title="Terms &amp; Condition"
-                                    >
+                                    <uxap:ObjectPageSubSection id="ssTerms">
                                         <uxap:blocks>
-                                            <f:SimpleForm
-                                                id="sfTerms"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="3"
-                                                labelSpanL="3"
-                                                labelSpanM="4"
-                                                labelSpanS="12"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="0"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                            >
-                                                <Label
-                                                    text="{i18n>deliveryTerms}"
-                                                />
-                                                <Text
-                                                    text="{viewModel>/Del_term}"
-                                                    rows="6"
-                                                    width="100%"
-                                                />
+                                            <VBox>
+                                                <f:SimpleForm
+                                                    id="sfTerms"
+                                                    editable="true"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="3"
+                                                    labelSpanL="3"
+                                                    labelSpanM="4"
+                                                    labelSpanS="12"
+                                                    emptySpanXL="4"
+                                                    emptySpanL="4"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    columnsXL="1"
+                                                    columnsL="1"
+                                                    columnsM="1"
+                                                >
+                                                    <Label
+                                                        text="{i18n>deliveryTerms}"
+                                                    />
+                                                    <Text
+                                                        text="{viewModel>/Del_term}"
+                                                        rows="6"
+                                                        width="100%"
+                                                    />
 
-                                                <Label
-                                                    text="{i18n>freightBasis}"
-                                                />
-                                                <Text
-                                                    text="{viewModel>/Freight_basis}"
-                                                    rows="6"
-                                                    width="100%"
-                                                />
-                                                <Label
-                                                    text="{i18n>insurance}"
-                                                />
-                                                <Text
-                                                    text="{viewModel>/Insurance}"
-                                                    rows="6"
-                                                    width="100%"
-                                                />
-                                                <Label
-                                                    text="{i18n>modeOfDispatch}"
-                                                />
-                                                <Text
-                                                    text="{viewModel>/Mode_dis}"
-                                                    rows="6"
-                                                    width="100%"
-                                                />
-                                                <Label text="{i18n>remark}" />
-                                                <Text
-                                                    text="{viewModel>/Remarks}"
-                                                    rows="4"
-                                                    width="100%"
-                                                />
-                                            </f:SimpleForm>
+                                                    <Label
+                                                        text="{i18n>freightBasis}"
+                                                    />
+                                                    <Text
+                                                        text="{viewModel>/Freight_basis}"
+                                                        rows="6"
+                                                        width="100%"
+                                                    />
+                                                </f:SimpleForm>
+                                            </VBox>
+                                            <VBox>
+                                                <f:SimpleForm
+                                                    id="sfTerms2"
+                                                    editable="false"
+                                                    layout="ResponsiveGridLayout"
+                                                    maxContainerCols="6"
+                                                    labelSpanL="4"
+                                                    labelSpanM="6"
+                                                    emptySpanL="1"
+                                                    emptySpanM="1"
+                                                    columnsL="2"
+                                                    columnsM="2"
+                                                >
+                                                    <f:content>
+                                                        <Label
+                                                            text="{i18n>insurance}"
+                                                        />
+                                                        <Text
+                                                            text="{viewModel>/Insurance}"
+                                                            rows="6"
+                                                            width="100%"
+                                                        />
+                                                        <Label
+                                                            text="{i18n>modeOfDispatch}"
+                                                        />
+                                                        <Text
+                                                            text="{viewModel>/Mode_dis}"
+                                                            rows="6"
+                                                            width="100%"
+                                                        />
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                            </VBox>
+                                            <VBox>
+                                                <f:SimpleForm
+                                                    id="sfTerms3"
+                                                    editable="false"
+                                                    layout="ResponsiveGridLayout"
+                                                    maxContainerCols="6"
+                                                    labelSpanL="4"
+                                                    labelSpanM="6"
+                                                    emptySpanL="1"
+                                                    emptySpanM="1"
+                                                    columnsL="2"
+                                                    columnsM="2"
+                                                >
+                                                    <f:content>
+                                                        <Label
+                                                            text="{i18n>remark}"
+                                                        />
+                                                        <Text
+                                                            text="{viewModel>/Remarks}"
+                                                            rows="4"
+                                                            width="100%"
+                                                        />
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                            </VBox>
                                         </uxap:blocks>
                                     </uxap:ObjectPageSubSection>
                                 </uxap:subSections>

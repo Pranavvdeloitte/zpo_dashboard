@@ -8,11 +8,15 @@ sap.ui.define([
 	"sap/m/MessageBox"
 ], (Controller, Fragment, JSONModel, BusyIndicator, Filter, FilterOperator, MessageBox) => {
 	"use strict";
+	var viewModel;
 
 	return Controller.extend("com.rockman.zmmmanagepurchaseorder.controller.Detail", {
 		onInit() {
+			BusyIndicator.show();
 			this.getRouter().getRoute("Detail").attachPatternMatched(this._onRoutePatternMatched, this);
-		},
+		viewModel = this.getOwnerComponent().getModel("viewModel");
+	BusyIndicator.hide();	
+	},
 		getRouter: function () {
 			return sap.ui.core.UIComponent.getRouterFor(this);
 		},
@@ -34,11 +38,11 @@ sap.ui.define([
 		onConfirmationBtnPress: function () {
 			var that = this;
 			MessageBox.confirm("Are you sure you want to confirm?", {
-				title: "Confirm",
 				emphasizedAction: MessageBox.Action.OK,
 				onClose: function (sAction) {
 					if (sAction === MessageBox.Action.OK) {
-						var viewModel = that.getView().getModel("viewModel");
+						BusyIndicator.show();
+						//var viewModel = that.getView().getModel("viewModel");
 						var sTime = new Date().toTimeString().slice(0, 8).replace(/:/g, "");
 						var sDate = new Date().toISOString().slice(0, 10).replace(/-/g, "");
 						var oPayload = {
@@ -55,11 +59,13 @@ sap.ui.define([
 
 						oModel.create("/ETY_POCONFIRMATIONSet", oPayload, {
 							success: function (oResponse) {
-								sap.m.MessageToast.show("PO confirmed successfully");
+								BusyIndicator.hide();
+								MessageBox.success("PO confirmed successfully");
 								console.log("Success:", oResponse);
 							},
 							error: function (oError) {
-								sap.m.MessageBox.error("Error while confirming PO");
+								BusyIndicator.hide();
+								MessageBox.error("Error while confirming PO");
 								console.error(oError);
 							}
 						});
@@ -73,7 +79,8 @@ sap.ui.define([
 		},
 
 		onShipNoticePress: function (oEvent) {
-			var sPONumber = this.getView().getModel("viewModel").getData().Ebeln;
+			//var sPONumber = this.getView().getModel("viewModel").getData().Ebeln;
+			var sPONumber = viewModel.getData().Ebeln;
 			this.getRouter().navTo("ShipNotice", {
 			    PONumber: sPONumber
 			});
@@ -239,7 +246,7 @@ sap.ui.define([
 
 		getPODetails1: function (sPONumber) {
 			var oModel = this.getView().getModel();
-			var oViewModel = this.getView().getModel("viewModel");
+			var oViewModel = viewModel;
 			var aFilters = [
 				new sap.ui.model.Filter("Ebeln", sap.ui.model.FilterOperator.EQ, sPONumber)
 			];
@@ -258,6 +265,7 @@ sap.ui.define([
 
 					//PoHeaderSet = oResp.results[0];
 					//PoItemSet = oResp.results[0].ETY_POITEMSSet;
+					sessionStorage.setItem("PO_DATA", JSON.stringify(oResp.results[0]));
 					oViewModel.setData(oResp.results[0]);
 					var sPOType = oViewModel.getProperty("/Bsart"); // or POType field
 					this._buildItemsTable(sPOType);

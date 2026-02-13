@@ -1,7 +1,7 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core"
 	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:d="sap.ui.commons" xmlns:u="sap.ui.unified"
 	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
-	<Table id="idPurchaseOrderTable" inset="false" growing="true" sticky="ColumnHeaders,HeaderToolbar" updateFinished="onDataReceived"
+	<Table id="idPurchaseOrderTable" items="{mainModel>/results}" inset="false" growing="true" sticky="ColumnHeaders,HeaderToolbar"
 		visible="true">
 		<headerToolbar>
 			<OverflowToolbar>
@@ -41,27 +41,27 @@
 			<ColumnListItem id="idColumnListItemView" type="Navigation" vAlign="Middle" press="onPurchaseOrderListPress">
 				<cells>
                     <!-- POType -->
-                    <Text text="{Bsart}"/>
+                    <Text text="{mainModel>Bsart}"/>
 					<!-- <ObjectIdentifier id="idPOObjectIdentifier" title="{PurchaseOrderTypeName}" text="{PurchaseOrder}"/> -->
                     <!-- PurchaseOrder -->
-					<Text text="{Ebeln}"/>
+					<Text text="{mainModel>Ebeln}"/>
                     <!-- PurchaseOrder Date -->
 					<!-- <Text text="{Aedat}"/> -->
-					<Text text="{ path: 'Aedat', formatter: '.formatDate' }"/> 
+					<Text text="{ path: 'mainModel>Aedat', formatter: '.formatDate' }"/> 
 					
 
 
                     <!-- Net Value -->
-					<Text text="{Rlwrt}"/>
+					<Text text="{mainModel>Rlwrt}"/>
                     <!-- Supplier Name -->
-					<Text text="{Name}"/>
+					<Text text="{mainModel>Name}"/>
                     <!-- Plant Name -->
-					<Text text="{Pname}"/>
+					<Text text="{mainModel>Pname}"/>
                     <!-- Validity End Date -->
                     <!-- <Text text="{ path: 'Kdate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd.MM.yyyy' } }"/> -->
-					<Text text="{ path: 'Aedat', formatter: '.formatDate' }"/> 
+					<Text text="{ path: 'mainModel>Aedat', formatter: '.formatDate' }"/> 
                     <!-- Status -->
-                    <Text text="{Status}"/>
+                    <Text text="{mainModel>Status}"/>
 				</cells>
 			</ColumnListItem>
 		</items>

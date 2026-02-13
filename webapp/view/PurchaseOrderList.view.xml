@@ -18,29 +18,52 @@
 					<fb:FilterBar id="_IDGenFilterBar1" useToolbar="false" showFilterConfiguration="true" showGoOnFB="true" filterBarExpanded="true"
 						showClearOnFB="true" clear="onClearFilter" search="onGoFilter1">
 						<fb:filterGroupItems>
-							<fb:FilterGroupItem groupName="A" name="Search" label="{i18n>Search}"
+							<!-- <fb:FilterGroupItem groupName="A" name="Search" label="{i18n>Search}"
 								labelTooltip="{i18n>Search}" visibleInFilterBar="true">
 								<fb:control>
-									<SearchField id="idSearchField" search="onGoFilter1"/>
+									<SearchField id="idSearchField" search="onSearch"/>
 								</fb:control>
-							</fb:FilterGroupItem>
+							</fb:FilterGroupItem> -->
 						
 							<fb:FilterGroupItem groupName="A" name="PurchaseOrder" label="{i18n>PurchaseOrder}" labelTooltip="{i18n>PurchaseOrder}"
 								visibleInFilterBar="true">
 								<fb:control>
-									<MultiInput id="PurchaseOrderVH" valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onValueHelpRequest"
-										app:valuehelp="PurchaseOrder"/>
+									<MultiComboBox
+                            id="idPurchaseOrderMBox"
+                            selectionChange="onSelectionChange"
+                            items="{
+												path: 'mainModel>/filterValuesPo',
+												templateShareable: true
+											}"
+                        >
+                            <core:Item
+                                key="{mainModel>}"
+                                text="{mainModel>}"
+                            />
+                        </MultiComboBox>
 								</fb:control>
 							</fb:FilterGroupItem>
 	
 							<fb:FilterGroupItem id="_IDGenFilterGroupItem15" groupName="A" name="Plant" label="{i18n>Plant}" labelTooltip="{i18n>Plant}"
 								visibleInFilterBar="true">
 								<fb:control>
-									<MultiInput id="PlantVH" valueHelpOnly="true" showValueHelp="true" valueHelpRequest="onValueHelpRequest" app:valuehelp="Plant"/>
+									<MultiComboBox
+                            id="idPlantMBox"
+                            selectionChange="onSelectionChange"
+                            items="{
+												path: 'mainModel>/filterValuesPlant',
+												templateShareable: true
+											}"
+                        >
+                            <core:Item
+                                key="{mainModel>}"
+                                text="{mainModel>}"
+                            />
+                        </MultiComboBox>
 								</fb:control>
 							</fb:FilterGroupItem>
-							<fb:FilterGroupItem id="_IDGenFilterGroupItem16" groupName="A" name="PurchaseOrderDate" label="{i18n>PurchaseOrderDate}"
-								labelTooltip="{i18n>PurchaseOrderDate}" visibleInFilterBar="true">
+							<fb:FilterGroupItem id="_IDGenFilterGroupItem16" groupName="A" name="PurchaseOrderDate" label="{i18n>PurchaseDate}"
+								labelTooltip="{i18n>PurchaseDate}" visibleInFilterBar="true">
 								<fb:control>
 									<DateRangeSelection id="idPurchaseOrderDateRange" name="Date"/>
 								</fb:control>
@@ -48,10 +71,19 @@
                             <fb:FilterGroupItem id="_IDGenFilterGroupItem13" groupName="A" name="Status" label="{i18n>Status}" labelTooltip="{i18n>Status}"
 								visibleInFilterBar="true">
 								<fb:control>
-									<MultiComboBox selectionChange="handleSelectionChange" selectionFinish="handleSelectionFinish" 
-										items="{path: '/I_PurchaseOrderStatusValueHelp'}">
-										<core:Item key="{PurchasingDocumentStatus}" text="{PurchasingDocumentStatusName}"/>
-									</MultiComboBox>
+									<MultiComboBox
+                            id="idStatusMBox"
+                            selectionChange="onSelectionChange"
+                            items="{
+												path: 'mainModel>/filterValuesStatus',
+												templateShareable: true
+											}"
+                        >
+                            <core:Item
+                                key="{mainModel>}"
+                                text="{mainModel>}"
+                            />
+                        </MultiComboBox>
 								</fb:control>
 							</fb:FilterGroupItem>
 						</fb:filterGroupItems>

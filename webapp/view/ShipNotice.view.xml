@@ -90,7 +90,8 @@
     <footer>
         <Bar>
             <contentRight>
-                <Button
+    <core:HTML id="qrHtml"/>
+    <Button
                     text="{i18n>submit}"
                     type="Emphasized"
                     press="onCreateShipNoticeSubmit"/>

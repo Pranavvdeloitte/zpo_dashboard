@@ -51,25 +51,25 @@
                 <Text text="{viewModel>/Bsart}" />
                 <Label text="{i18n>supplierName}" />
                 <Text text="{viewModel>/Sname}" />
-                <Label text="{i18n>invoiceNo}" />
-                <Input />
+                <Label text="{i18n>invoiceNo}"/>
+                <Input value="{viewModel>/Invoiceno}"/>
                 <Label text="{i18n>invoiceDt}" />
                 <DatePicker />
                 <core:Title text="" />
                 <Label text="{i18n>ewayBill}" />
-                <Input />
+                <Input value="{viewModel>/Ewaybill}"/>
                 <Label text="{i18n>vehRegNo}" />
-                <Input />
+                <Input value="{viewModel>/Vehicleregno}"/>
 
                 <Label text="{i18n>driverName}" />
-                <Input />
+                <Input value="{viewModel>/Drivername}"/>
 
                 <Label text="{i18n>vehType}" />
 
-                <Input />
+                <Input value="{viewModel>/Vehicletype}"/>
                 <core:Title text="" />
                 <Label text="{i18n>transportName}" />
-                <Input />
+                <Input value="{viewModel>/Transportname}"/>
                 <Label text="{i18n>freightVal}" />
                 <Text text="" />
                 <Label text="{i18n>otherVal}" />

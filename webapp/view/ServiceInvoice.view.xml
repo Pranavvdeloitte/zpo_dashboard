@@ -10,7 +10,7 @@
                             <uxap:ObjectPageDynamicHeaderTitle>
                                 <uxap:expandedHeading>
                                     <VBox>
-                                        <Title text="{i18n>createShipNotice}" wrapping="true"/>
+                                        <Title text="{i18n>createServiceInvoice}" wrapping="true"/>
                                         <!-- <Text text="{viewModel>/PurchaseOrderTypeName}"/> -->
                                     </VBox>
                                 </uxap:expandedHeading>
