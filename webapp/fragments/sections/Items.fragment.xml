@@ -1,13 +1,12 @@
 <core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core">
 	<VBox class="sapUiSmallMargin">
 		<Table id="idItemTable" inset="false" items="{ path: 'viewModel>/ETY_POITEMSSet/results', sorter: { path: 'PurchaseOrderItem' } }"
-			mode="MultiSelect">
+			mode="MultiSelect" selectionChange="onSelectItem">
 			<headerToolbar>
 				<OverflowToolbar>
 					<content>
 						<Title text="Purchase Order Items" level="H2"/>
                         <ToolbarSpacer />
-                        <Button text="Delete" icon="sap-icon://delete"/>
 					</content>
 				</OverflowToolbar>
 			</headerToolbar>
@@ -53,8 +52,8 @@
                         <Text text="{viewModel>Ebelp}" />
 						<Text text="{viewModel>Matnr}"/>
 						<Text text="{viewModel>Txz01}"/>
-						<Text text="{viewModel>}"/>
-						<Text text="{viewModel>}"/>
+						<Text text=""/>
+						<Text text=""/>
 						<Input />
 						<Text/>
 						<Input />

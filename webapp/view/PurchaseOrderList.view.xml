@@ -25,7 +25,7 @@
 								</fb:control>
 							</fb:FilterGroupItem> -->
 						
-							<fb:FilterGroupItem groupName="A" name="PurchaseOrder" label="{i18n>PurchaseOrder}" labelTooltip="{i18n>PurchaseOrder}"
+							<fb:FilterGroupItem groupName="A" name="PurchaseOrder" label="{i18n>purchaseOrder}" labelTooltip="{i18n>purchaseOrder}"
 								visibleInFilterBar="true">
 								<fb:control>
 									<MultiComboBox
@@ -62,8 +62,8 @@
                         </MultiComboBox>
 								</fb:control>
 							</fb:FilterGroupItem>
-							<fb:FilterGroupItem id="_IDGenFilterGroupItem16" groupName="A" name="PurchaseOrderDate" label="{i18n>PurchaseDate}"
-								labelTooltip="{i18n>PurchaseDate}" visibleInFilterBar="true">
+							<fb:FilterGroupItem id="_IDGenFilterGroupItem16" groupName="A" name="PurchaseOrderDate" label="{i18n>purchaseOrderDate}"
+								labelTooltip="{i18n>purchaseOrderDate}" visibleInFilterBar="true">
 								<fb:control>
 									<DateRangeSelection id="idPurchaseOrderDateRange" name="Date"/>
 								</fb:control>

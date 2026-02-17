@@ -9,7 +9,7 @@ sap.ui.define([
   "sap/m/MessageBox"
 ], (Controller, Fragment, JSONModel, BusyIndicator, Filter, FilterOperator, MessageToast, MessageBox) => {
   "use strict";
-  var viewModel;
+  var viewModel, aItemsArray = [];
   return Controller.extend("com.rockman.zmmmanagepurchaseorder.controller.ShipNotice", {
     onInit() {
       this._loadScript("libs/qrcode.min.js");
@@ -43,15 +43,45 @@ sap.ui.define([
 
     _onRoutePatternMatched: function (oEvent) {
       var oArgs = oEvent.getParameter("arguments");
+      var oTable = this.getView().byId("idItemTable");
+      if (oTable) {
+        oTable.removeSelections(true);   // sap.m.Table
+      }
       // if (oArgs.PONumber) {
       // 	this.getPODetails1(oArgs.PONumber);
       // }
     },
 
+    onSelectItem: function (oEvent) {
+      var aItems = oEvent.getSource().getSelectedItems();
+      aItemsArray = [];
+      if (!!aItems.length) {
+        aItems.filter(function (oItems) {
+          var obj = {};
+          obj.ZpoLineItem = oItems.getBindingContext("viewModel").getProperty("Ebelp");;
+          obj.ZpoNumber = "";
+          obj.Zmaterial = oItems.getBindingContext("viewModel").getProperty("Matnr");
+          obj.Zdescription = oItems.getBindingContext("viewModel").getProperty("Txz01");
+          obj.ZopenQuantity = "";
+          obj.ZperUnitPrice = "";
+          obj.ZshipQuantity = "";
+          obj.ZshipQuantityPrice = "";
+          obj.ZgstAmount = "";
+          obj.Zbatch = "";
+          obj.ZmanfDate = "";
+          obj.Znet_price = "";
+          obj.Zpen_ampunt = "";
+          obj.Ztaxes = "";
+          obj.Ztotal = "";
+          obj.ZexpireDate = "";
+          aItemsArray.push(obj);
+        });
+      }
+    },
+
     onCreateShipNoticeSubmit: function (oEvent) {
       BusyIndicator.show();
       var oModelData = viewModel.getData();
-      var arr = [];
       var data = {
         "ZpoNumber": oModelData.Ebeln,
         "ZpoType": oModelData.Bsart,
@@ -69,7 +99,7 @@ sap.ui.define([
         "ZasnNumber": "",
         "ZasnStatus": "",
         "Zupload": this._sZupload || "",
-        "Shiphdrtoitem": arr
+        "Shiphdrtoitem": aItemsArray
       };
       var model = this.getOwnerComponent().getModel();
       var that = this;
@@ -134,7 +164,7 @@ sap.ui.define([
       //   window.location.pathname +
       //   "?qrdata=" + sEncoded;
 
-      var sUrl = "https://pranavvdeloitte.github.io/Order-History/qr.html?id=MAT123&name=Steel&qty=25";
+      var sUrl = "https://pranavvdeloitte.github.io/qr-demo/index.html?id=MAT123&name=Steel&qty=25";
       // Create URL to display page
 
       // var oContainer;

@@ -6,10 +6,10 @@
 >
     <VBox class="sapUiSmallMargin">
         <Table
-            id="idItemTable"
+            id="idItemInvoiceTable"
             inset="false"
             items="{ path: 'viewModel>/ETY_POITEMSSet/results', sorter: { path: 'PurchaseOrderItem' } }"
-            mode="MultiSelect"
+            mode="MultiSelect" selectionChange="onSelectionChange"
         >
             <headerToolbar>
                 <OverflowToolbar>
@@ -19,10 +19,6 @@
                             level="H2"
                         />
                         <ToolbarSpacer />
-                        <Button
-                            text="Delete"
-                            icon="sap-icon://delete"
-                        />
                     </content>
                 </OverflowToolbar>
             </headerToolbar>

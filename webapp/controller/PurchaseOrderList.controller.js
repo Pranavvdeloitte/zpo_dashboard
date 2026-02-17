@@ -196,6 +196,8 @@ sap.ui.define([
 
         onGoFilter1: function (oEvent) {
             var aFilters = [];
+            var aSelectedDateValue = this.getView().byId("idPurchaseOrderDateRange").getDateValue();
+            var aSelectedDateValue2 = this.getView().byId("idPurchaseOrderDateRange").getSecondDateValue();
             var aSelectedKeys = this.getView().byId("idPurchaseOrderMBox").getSelectedKeys();
             var aSelectedKeys2 = this.getView().byId("idPlantMBox").getSelectedKeys();
             var aSelectedKeys3 = this.getView().byId("idStatusMBox").getSelectedKeys();
@@ -233,12 +235,29 @@ sap.ui.define([
                 );
             }
 
+            if (aSelectedDateValue) {
+                var year = aSelectedDateValue.getFullYear();
+                var month = String(aSelectedDateValue.getMonth() + 1).padStart(2, '0');
+                var day = String(aSelectedDateValue.getDate()).padStart(2, '0');
+                var formattedDate = year + month + day;
+
+                 var year1 = aSelectedDateValue2.getFullYear();
+                var month1 = String(aSelectedDateValue2.getMonth() + 1).padStart(2, '0');
+                var day1 = String(aSelectedDateValue2.getDate()).padStart(2, '0');
+                var formattedDate1 = year1 + month1 + day1;
+                
+                var oFilter4 = new Filter("Aedat", FilterOperator.EQ, formattedDate);
+                var oFilter5 = new Filter("Aedat", FilterOperator.EQ, formattedDate1);
+                aFilters = new Filter([oFilter4,oFilter5]);
+            }
+
             var oTable = this.getView().byId("idPurchaseOrderTable");
             var oBinding = oTable.getBinding("items");
             oBinding.filter(aFilters, sap.ui.model.FilterType.Application);
             // let oFilterData = this._getTableFilters();
             // oTable.getBinding("items").filter(oFilterData.aFilters);
         },
+
         formatDate: function (sDate) {
             if (!sDate) {
                 return "";

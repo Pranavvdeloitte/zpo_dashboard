@@ -25,9 +25,18 @@
 		</upload:UploadSet>
 	</VBox> -->
 	<l:VerticalLayout>
+	<Label text="Invoice Attachment:"/>
 		<u:FileUploader
 			id="idFileUploader"
 			name="myFileUpload"
+			change="onFileChange"/>
+	</l:VerticalLayout>
+	<VBox height="30px"/>
+	<l:VerticalLayout>
+	<Label text="Other Attachment:"/>
+		<u:FileUploader
+			id="idFileOtherUploader"
+			name="myFileOtherUpload"
 			change="onFileChange"/>
 	</l:VerticalLayout>
 </core:FragmentDefinition>

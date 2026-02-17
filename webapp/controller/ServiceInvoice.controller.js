@@ -9,7 +9,7 @@ sap.ui.define([
   "sap/m/MessageBox"
 ], (Controller, Fragment, JSONModel, BusyIndicator, Filter, FilterOperator, MessageToast, MessageBox) => {
   "use strict";
-  var viewModel;
+  var viewModel, aItemsArray = [];
   return Controller.extend("com.rockman.zmmmanagepurchaseorder.controller.ServiceInvoice", {
     onInit() {
       this.getOwnerComponent().getRouter().getRoute("ServiceInvoice").attachPatternMatched(this._onRoutePatternMatched, this);
@@ -20,7 +20,12 @@ sap.ui.define([
       }
     },
 
-    _onRoutePatternMatched: function (oEvent) { },
+    _onRoutePatternMatched: function (oEvent) {
+      var oTable = this.getView().byId("idItemInvoiceTable");
+      if (oTable) {
+        oTable.removeSelections(true);   // sap.m.Table
+      }
+    },
 
     onAmountLiveChange: function (oEvent) {
       var oInput = oEvent.getSource();
@@ -52,6 +57,33 @@ sap.ui.define([
       oViewModel.setProperty("/totals", oTotals);
     },
 
+    onSelectionChange: function (oEvent) {
+      var aItems = oEvent.getSource().getSelectedItems();
+      aItemsArray = [];
+      if (!!aItems.length) {
+        aItems.filter(function (oItems) {
+          var obj = {};
+          obj.ZpoLineItem = oItems.getBindingContext("viewModel").getProperty("Ebelp");
+          obj.ZpoNumber = "";
+          obj.Zmaterial = "";
+          obj.Zdescription = "";
+          obj.ZopenQuantity = "";
+          obj.ZperUnitPrice = "";
+          obj.ZshipQuantity = "";
+          obj.ZshipQuantityPrice = "";
+          obj.ZgstAmount = "";
+          obj.Zbatch = "";
+          obj.ZmanfDate = "";
+          obj.Znet_price = oItems.getBindingContext("viewModel").getProperty("Netpr");
+          obj.Zpen_ampunt = oItems.getBindingContext("viewModel").getProperty("Pamount");
+          obj.Ztaxes = "";
+          obj.Ztotal = "";
+          obj.ZexpireDate = "";
+          aItemsArray.push(obj);
+        });
+      }
+    },
+
     onCreateShipNoticeSubmit: function (oEvent) {
       BusyIndicator.show();
       var oModelData = viewModel.getData();
@@ -73,15 +105,22 @@ sap.ui.define([
         "ZasnNumber": "",
         "ZasnStatus": "",
         "Zupload": this._sZupload || "",
-        "Shiphdrtoitem": arr
+        "Shiphdrtoitem": aItemsArray
       };
       var model = this.getOwnerComponent().getModel();
       var that = this;
       model.create("/ETY_SHIP_HEADERSet", data, {
         success: function (oResponse) {
-          MessageBox.success("Successfully Submitted");
           BusyIndicator.hide();
-          that.getOwnerComponent().getRouter().navTo("RoutePurchaseOrderList");
+          MessageBox.success("Successfully Submitted", {
+            title: "Success",
+            actions: "Ok",
+            onClose: function (oAction) {
+              BusyIndicator.show();
+              that.getOwnerComponent().getRouter().navTo("RoutePurchaseOrderList");
+              BusyIndicator.hide();
+            }
+          });
         },
         error: function (oError) {
           MessageBox.error("Not submitted");
